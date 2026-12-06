@@ -1,6 +1,7 @@
 import { BaseScene } from './base-scene';
 import { SceneKeys } from './scene-keys';
 import { GameStates, gameState } from '../state';
+import { Button } from '../ui';
 
 export class MainMenuScene extends BaseScene {
   constructor() {
@@ -13,25 +14,18 @@ export class MainMenuScene extends BaseScene {
 
     const { width, height } = this.scale;
 
-    const title = this.add.text(width / 2, height / 2 - 40, 'Studio Starter Kit', {
+    this.add.text(width / 2, height / 2 - 140, 'Studio Starter Kit', {
       fontFamily: 'Arial, sans-serif',
       fontSize: '48px',
       color: '#f9fafb',
-    });
-    title.setOrigin(0.5);
+    }).setOrigin(0.5);
 
-    const hint = this.add.text(width / 2, height / 2 + 40, 'Press any key to start', {
-      fontFamily: 'Arial, sans-serif',
-      fontSize: '24px',
-      color: '#9ca3af',
+    new Button(this, width / 2, height / 2, 'Start Game', {
+      onClick: () => this.scene.start(SceneKeys.Game),
     });
-    hint.setOrigin(0.5);
 
-    this.input.keyboard?.once('keydown', () => {
-      this.scene.start(SceneKeys.Game);
-    });
-    this.input.once('pointerdown', () => {
-      this.scene.start(SceneKeys.Game);
+    new Button(this, width / 2, height / 2 + 90, 'Settings', {
+      onClick: () => console.info('[MainMenu] Settings clicked'),
     });
   }
 }
