@@ -1,7 +1,6 @@
-import Phaser from 'phaser';
-
 import { BaseScene } from './base-scene';
 import { SceneKeys } from './scene-keys';
+import { GameStates, gameState } from '../state';
 
 export class MainMenuScene extends BaseScene {
   constructor() {
@@ -10,6 +9,7 @@ export class MainMenuScene extends BaseScene {
 
   create(): void {
     this.registerShutdownHook();
+    gameState.set(GameStates.Ready);
 
     const { width, height } = this.scale;
 
@@ -27,10 +27,10 @@ export class MainMenuScene extends BaseScene {
     });
     hint.setOrigin(0.5);
 
-    this.input.keyboard?.once(Phaser.Input.Keyboard.Events.ANY_KEY_DOWN, () => {
+    this.input.keyboard?.once('keydown', () => {
       this.scene.start(SceneKeys.Game);
     });
-    this.input.once(Phaser.Input.Events.POINTER_DOWN, () => {
+    this.input.once('pointerdown', () => {
       this.scene.start(SceneKeys.Game);
     });
   }

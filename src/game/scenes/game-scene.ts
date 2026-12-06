@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 
 import { BaseScene } from './base-scene';
 import { SceneKeys } from './scene-keys';
+import { GameStates, gameState } from '../state';
 
 export class GameScene extends BaseScene {
   constructor() {
@@ -10,6 +11,7 @@ export class GameScene extends BaseScene {
 
   create(): void {
     this.registerShutdownHook();
+    gameState.set(GameStates.Playing);
 
     const { width, height } = this.scale;
 
