@@ -1,10 +1,15 @@
-export const GAME_CONFIG = {
+import Phaser from 'phaser';
+
+export const GAME_CONFIG: Phaser.Types.Core.GameConfig = {
+  type: Phaser.AUTO,
   width: 1280,
   height: 720,
-  backgroundColor: '#111827',
   parent: 'game-container',
+  backgroundColor: '#111827',
   scale: {
-    mode: 'FIT',
-    autoCenter: 'CENTER_BOTH',
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+    width: 1280,
+    height: 720,
   },
-} as const;
+};
